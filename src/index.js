@@ -6,26 +6,46 @@ import './index.css';
 
 class Calculator extends React.Component {
 
-
     constructor(props) {
         super(props);
         this.state = {
-            result: 0
+            result: 0,
+            numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
         };
     }
 
-    changeResult = () => {
+    changeResult(){
         this.setState({
-            result: 55
+        	result: 55
         });
     }
 
-    render() {
+    renderButton(i) {
+        return (
+            <Button onClick={() => this.changeResult()} values={this.state.numbers[i]}/>
+        );
+    }
 
+    render() {
         return (
             <div className="calculator" >
             	<Window value={this.state.result} />
-            	<Button result={this.changeResult}/>
+            	<div className="row">
+          			{this.renderButton(0)}
+          			{this.renderButton(1)}
+          			{this.renderButton(2)}
+          			{this.renderButton(3)}
+          			{this.renderButton(4)}
+          			{this.renderButton(5)}
+          			{this.renderButton(6)}
+          			{this.renderButton(7)}
+          			{this.renderButton(8)}
+          			<div 
+          			className="button btn btn-outline-secondary zero" 
+          			onClick={() => this.changeResult()}>
+          			{this.state.numbers[9]}
+          			</div>
+        		</div>
             	<Operations delete= {() => this.setState({result: 0})}/>
             </div>
         );
@@ -34,35 +54,29 @@ class Calculator extends React.Component {
 
 class Window extends React.Component {
 
+classFunction(){
+	console.log('changed');
+}
+
     render() {
-    	// let value =  + 1;
         return (
-            <input className="window form-control" disabled value={this.props.value}/>
+            <input className="window form-control" disabled value={this.props.value} onChange={this.classFunction()}/>
         );
     }
 }
 
 class Button extends React.Component {
+
+
+
     render() {
         return (
-            <div className="row">
-            <div className="button btn btn-outline-secondary" value="1" onClick={this.props.result}>1</div>
-            <div className="button btn btn-outline-secondary" value="2">2</div>
-            <div className="button btn btn-outline-secondary" value="3">3</div>
-            <div className="button btn btn-outline-secondary" value="4">4</div>
-            <div className="button btn btn-outline-secondary" value="5">5</div>
-            <div className="button btn btn-outline-secondary" value="6">6</div>
-            <div className="button btn btn-outline-secondary" value="7">7</div>
-            <div className="button btn btn-outline-secondary" value="8">8</div>
-            <div className="button btn btn-outline-secondary" value="9">9</div>
-            <div className="button btn btn-outline-secondary zero" value="9">0</div>
-            </div>
+            <div className="button btn btn-outline-secondary" onClick={this.props.onClick} >{this.props.values}</div>
         );
     }
 }
 
 class Operations extends React.Component {
-
     render() {
         return (
             <div className="operations">
@@ -76,7 +90,6 @@ class Operations extends React.Component {
         );
     }
 }
-
 
 ReactDOM.render(
     <Calculator />,
