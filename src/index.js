@@ -33,14 +33,13 @@ class Calculator extends React.Component {
 
     changeResult(id) {
         this.setState({
-            result: this.state.result.concat(id)
+            result: this.state.result + id
         });
     }
 
     renderButton() {
         let copied = [...this.state.numbers];
         copied.pop();
-
         return (
             <div>
         	{copied.map(number => (<Button onClick={() => this.changeResult(number.id)} key={number.id} values={number.value} />))}
@@ -58,22 +57,42 @@ class Calculator extends React.Component {
         )
     }
 
+    getResult() {
+        // var operations = {this.state.operations.map(operation => operation.id);
+        var result = this.state.result;
+        if (result.includes("+")) {
+            var index = result.indexOf("+");
+            var firstNumber = result.slice(0, index);
+            var secondNumber = result.slice(index + 1);
+            this.setState({
+                result: parseInt(firstNumber) + parseInt(secondNumber)
+            });
+        } else if (result.includes("-")) {
+
+        } else if (result.includes("/")) {
+
+        } else if (result.includes("*")) {
+
+        }
+
+    }
+
     render() {
         return (
             <div className="calculator" >
             	<Window value={this.state.result} />
             	<div className="row">
             	{this.renderButton()}
-            	<div 
-            	className="button btn btn-outline-secondary zero" 
-            	onClick={() => this.changeResult(this.state.numbers[9].value)}>
-            	{this.state.numbers[9].value}
-            	</div>
+            		<div 
+            		className="button btn btn-outline-secondary zero" 
+            		onClick={() => this.changeResult(this.state.numbers[9].value)}>
+            		{this.state.numbers[9].value}
+            		</div>
         		</div>
         		<div className="operations">
         		{this.renderOptions()}
-            	<div className="operation btn-lg btn btn-danger" onClick={() => this.setState({result: ''})}>Del</div>
-            	<div className="operation btn-lg btn btn-success">Enter</div>
+            	<div className="operation btn-lg btn btn-danger"  id="disabled" onClick={() => this.setState({result: ''})}>Del</div>
+            	<div className="operation btn-lg btn btn-success" onClick={() => this.getResult()}>Enter</div>
             	</div>
             </div>
         );
@@ -94,7 +113,7 @@ class Window extends React.Component {
 class Button extends React.Component {
     render() {
         return (
-            <div className="button btn btn-outline-secondary" onClick={this.props.onClick} >{this.props.values}</div>
+            <div className="button btn btn-outline-secondary" onClick={this.props.onClick}>{this.props.values}</div>
         );
     }
 }
