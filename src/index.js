@@ -10,20 +10,54 @@ class Calculator extends React.Component {
         super(props);
         this.state = {
             result: 0,
-            numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
+            numbers: [
+                { id: 1, value: 1 },
+                { id: 2, value: 2 },
+                { id: 3, value: 3 },
+                { id: 4, value: 4 },
+                { id: 5, value: 5 },
+                { id: 6, value: 6 },
+                { id: 7, value: 7 },
+                { id: 8, value: 8 },
+                { id: 9, value: 9 },
+                { id: 0, value: 0 }
+            ],
+            operations: [
+                { id: 1, operation: '+' },
+                { id: 2, operation: '-' },
+                { id: 3, operation: '/' },
+                { id: 4, operation: '*' }
+            ],
+            sum: Array(0)
         };
     }
 
-    changeResult(){
+    changeResult(id) {
+        this.state.sum.push(id);
         this.setState({
-        	result: 55
+            result: id
         });
     }
 
-    renderButton(i) {
+    renderButton(p) {
+        let copied = [...this.state.numbers];
+        copied.pop();
+
         return (
-            <Button onClick={() => this.changeResult()} values={this.state.numbers[i]}/>
-        );
+            <div>
+        	{copied.map(number => (<Button onClick={() => this.changeResult(number.id)} key={number.id} values={number.value} />))}
+        	</div>
+        )
+    }
+
+    renderOptions() {
+        return (
+            <div>
+        	{this.state.operations.map(operation => (
+        		<Operations onClick={() => this.changeResult(operation.id)} key={operation.id} values={operation.operation} />
+        		))}
+        	</div>
+        )
     }
 
     render() {
@@ -31,33 +65,27 @@ class Calculator extends React.Component {
             <div className="calculator" >
             	<Window value={this.state.result} />
             	<div className="row">
-          			{this.renderButton(0)}
-          			{this.renderButton(1)}
-          			{this.renderButton(2)}
-          			{this.renderButton(3)}
-          			{this.renderButton(4)}
-          			{this.renderButton(5)}
-          			{this.renderButton(6)}
-          			{this.renderButton(7)}
-          			{this.renderButton(8)}
-          			<div 
-          			className="button btn btn-outline-secondary zero" 
-          			onClick={() => this.changeResult()}>
-          			{this.state.numbers[9]}
-          			</div>
+            	{this.renderButton()}
+            	<div 
+            	className="button btn btn-outline-secondary zero" 
+            	onClick={() => this.changeResult()}>
+            	{this.state.numbers[9].value}
+            	</div>
         		</div>
-            	<Operations delete= {() => this.setState({result: 0})}/>
+        		<div className="operations">
+        		{this.renderOptions()}
+            	<div className="operation btn-lg btn btn-danger" onClick={() => this.setState({result: 0})}>Del</div>
+            	<div className="operation btn-lg btn btn-success">Enter</div>
+            	</div>
             </div>
         );
     }
 }
 
 class Window extends React.Component {
-
-classFunction(){
-	console.log('changed');
-}
-
+    classFunction() {
+        console.log(' Sum changed');
+    }
     render() {
         return (
             <input className="window form-control" disabled value={this.props.value} onChange={this.classFunction()}/>
@@ -66,9 +94,6 @@ classFunction(){
 }
 
 class Button extends React.Component {
-
-
-
     render() {
         return (
             <div className="button btn btn-outline-secondary" onClick={this.props.onClick} >{this.props.values}</div>
@@ -79,14 +104,7 @@ class Button extends React.Component {
 class Operations extends React.Component {
     render() {
         return (
-            <div className="operations">
-            <div className="oper btn btn-primary btn-lg">+</div>
-            <div className="oper btn btn-primary btn-lg">-</div>
-            <div className="oper btn btn-primary btn-lg">/</div>
-            <div className="oper btn btn-primary btn-lg">*</div>
-            <div className="oper btn-lg btn btn-danger" onClick={this.props.delete}>Del</div>
-            <div className="oper btn-lg btn btn-success">Enter</div>
-            </div>
+            <div className="operation btn btn-primary btn-lg">{this.props.values}</div>
         );
     }
 }
