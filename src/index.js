@@ -9,7 +9,7 @@ class Calculator extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
-            result: 0,
+            result: '',
             numbers: [
                 { id: 1, value: 1 },
                 { id: 2, value: 2 },
@@ -28,18 +28,16 @@ class Calculator extends React.Component {
                 { id: 3, operation: '/' },
                 { id: 4, operation: '*' }
             ],
-            sum: Array(0)
         };
     }
 
     changeResult(id) {
-        this.state.sum.push(id);
         this.setState({
-            result: id
+            result: this.state.result.concat(id)
         });
     }
 
-    renderButton(p) {
+    renderButton() {
         let copied = [...this.state.numbers];
         copied.pop();
 
@@ -54,7 +52,7 @@ class Calculator extends React.Component {
         return (
             <div>
         	{this.state.operations.map(operation => (
-        		<Operations onClick={() => this.changeResult(operation.id)} key={operation.id} values={operation.operation} />
+        		<Operations onClick={() => this.changeResult(operation.operation)} key={operation.id} values={operation.operation} />
         		))}
         	</div>
         )
@@ -68,13 +66,13 @@ class Calculator extends React.Component {
             	{this.renderButton()}
             	<div 
             	className="button btn btn-outline-secondary zero" 
-            	onClick={() => this.changeResult()}>
+            	onClick={() => this.changeResult(this.state.numbers[9].value)}>
             	{this.state.numbers[9].value}
             	</div>
         		</div>
         		<div className="operations">
         		{this.renderOptions()}
-            	<div className="operation btn-lg btn btn-danger" onClick={() => this.setState({result: 0})}>Del</div>
+            	<div className="operation btn-lg btn btn-danger" onClick={() => this.setState({result: ''})}>Del</div>
             	<div className="operation btn-lg btn btn-success">Enter</div>
             	</div>
             </div>
@@ -88,7 +86,7 @@ class Window extends React.Component {
     }
     render() {
         return (
-            <input className="window form-control" disabled value={this.props.value} onChange={this.classFunction()}/>
+            <input className="window form-control" disabled value={this.props.value} placeholder="0" onChange={this.classFunction()}/>
         );
     }
 }
@@ -104,7 +102,7 @@ class Button extends React.Component {
 class Operations extends React.Component {
     render() {
         return (
-            <div className="operation btn btn-primary btn-lg">{this.props.values}</div>
+            <div className="operation btn btn-primary btn-lg" onClick={this.props.onClick}>{this.props.values}</div>
         );
     }
 }
