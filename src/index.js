@@ -14,12 +14,10 @@ class Calculator extends React.Component {
         };
     }
 
-    changeResult() {
-        /*let sum = 1;
+    changeResult = () => {
         this.setState({
-            result: sum
-        });*/
-        
+            result: 55
+        });
     }
 
     render() {
@@ -27,8 +25,8 @@ class Calculator extends React.Component {
         return (
             <div className="calculator" >
             	<Window value={this.state.result} />
-            	<Button result={this.changeResult()}/>
-            	<Operations />
+            	<Button result={this.changeResult}/>
+            	<Operations delete= {() => this.setState({result: 0})}/>
             </div>
         );
     }
@@ -45,22 +43,19 @@ class Window extends React.Component {
 }
 
 class Button extends React.Component {
-    lol() {
-        console.log('sdfs');
-    }
-
     render() {
         return (
             <div className="row">
-            <div className="button btn btn-outline-primary" value="1" onClick={() => this.lol()}>1</div>
-            <div className="button btn btn-outline-primary" value="2">2</div>
-            <div className="button btn btn-outline-primary" value="3">3</div>
-            <div className="button btn btn-outline-primary" value="4">4</div>
-            <div className="button btn btn-outline-primary" value="5">5</div>
-            <div className="button btn btn-outline-primary" value="6">6</div>
-            <div className="button btn btn-outline-primary" value="7">7</div>
-            <div className="button btn btn-outline-primary" value="8">8</div>
-            <div className="button btn btn-outline-primary" value="9">9</div>
+            <div className="button btn btn-outline-secondary" value="1" onClick={this.props.result}>1</div>
+            <div className="button btn btn-outline-secondary" value="2">2</div>
+            <div className="button btn btn-outline-secondary" value="3">3</div>
+            <div className="button btn btn-outline-secondary" value="4">4</div>
+            <div className="button btn btn-outline-secondary" value="5">5</div>
+            <div className="button btn btn-outline-secondary" value="6">6</div>
+            <div className="button btn btn-outline-secondary" value="7">7</div>
+            <div className="button btn btn-outline-secondary" value="8">8</div>
+            <div className="button btn btn-outline-secondary" value="9">9</div>
+            <div className="button btn btn-outline-secondary zero" value="9">0</div>
             </div>
         );
     }
@@ -75,6 +70,8 @@ class Operations extends React.Component {
             <div className="oper btn btn-primary btn-lg">-</div>
             <div className="oper btn btn-primary btn-lg">/</div>
             <div className="oper btn btn-primary btn-lg">*</div>
+            <div className="oper btn-lg btn btn-danger" onClick={this.props.delete}>Del</div>
+            <div className="oper btn-lg btn btn-success">Enter</div>
             </div>
         );
     }
