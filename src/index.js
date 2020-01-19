@@ -11,22 +11,22 @@ class Calculator extends React.Component {
         this.state = {
             result: '',
             numbers: [
-                { id: 1, value: 1 },
-                { id: 2, value: 2 },
-                { id: 3, value: 3 },
-                { id: 4, value: 4 },
-                { id: 5, value: 5 },
-                { id: 6, value: 6 },
-                { id: 7, value: 7 },
-                { id: 8, value: 8 },
-                { id: 9, value: 9 },
-                { id: 0, value: 0 }
+                {id: 1, value: 1},
+                {id: 2, value: 2},
+                {id: 3, value: 3},
+                {id: 4, value: 4},
+                {id: 5, value: 5},
+                {id: 6, value: 6},
+                {id: 7, value: 7},
+                {id: 8, value: 8},
+                {id: 9, value: 9},
+                {id: 0, value: 0}
             ],
             operations: [
-                { id: 1, operation: '+' },
-                { id: 2, operation: '-' },
-                { id: 3, operation: '/' },
-                { id: 4, operation: '*' }
+                {id: 1, operation: '+'},
+                {id: 2, operation: '-'},
+                {id: 3, operation: '/'},
+                {id: 4, operation: '*'}
             ],
         };
     }
@@ -37,63 +37,78 @@ class Calculator extends React.Component {
         });
     }
 
+    //Foreach-like
     renderButton() {
         let copied = [...this.state.numbers];
         copied.pop();
         return (
             <div>
-        	{copied.map(number => (<Button onClick={() => this.changeResult(number.id)} key={number.id} values={number.value} />))}
-        	</div>
+                {copied.map(number => (<Button onClick={() => this.changeResult(number.id)} key={number.id} values={number.value}/>))}
+            </div>
         )
     }
 
     renderOptions() {
         return (
             <div>
-        	{this.state.operations.map(operation => (
-        		<Operations onClick={() => this.changeResult(operation.operation)} key={operation.id} values={operation.operation} />
-        		))}
-        	</div>
+                {this.state.operations.map(operation => (
+                    <Operations onClick={() => this.changeResult(operation.operation)} key={operation.id} values={operation.operation}/>
+                ))}
+            </div>
         )
     }
 
     getResult() {
-        // var operations = {this.state.operations.map(operation => operation.id);
-        var result = this.state.result;
+        let result = this.state.result;
         if (result.includes("+")) {
-            var index = result.indexOf("+");
-            var firstNumber = result.slice(0, index);
-            var secondNumber = result.slice(index + 1);
+            let index = result.indexOf("+");
+            let firstNumber = result.slice(0, index);
+            let secondNumber = result.slice(index + 1);
             this.setState({
                 result: parseInt(firstNumber) + parseInt(secondNumber)
             });
         } else if (result.includes("-")) {
-
+            let index = result.indexOf("-");
+            let firstNumber = result.slice(0, index);
+            let secondNumber = result.slice(index + 1);
+            this.setState({
+                result: parseInt(firstNumber) - parseInt(secondNumber)
+            });
         } else if (result.includes("/")) {
-
+            let index = result.indexOf("/");
+            let firstNumber = result.slice(0, index);
+            let secondNumber = result.slice(index + 1);
+            this.setState({
+                result: parseInt(firstNumber) / parseInt(secondNumber)
+            });
         } else if (result.includes("*")) {
-
+            let index = result.indexOf("*");
+            let firstNumber = result.slice(0, index);
+            let secondNumber = result.slice(index + 1);
+            this.setState({
+                result: parseInt(firstNumber) * parseInt(secondNumber)
+            });
         }
 
     }
 
     render() {
         return (
-            <div className="calculator" >
-            	<Window value={this.state.result} />
-            	<div className="row">
-            	{this.renderButton()}
-            		<div 
-            		className="button btn btn-outline-secondary zero" 
-            		onClick={() => this.changeResult(this.state.numbers[9].value)}>
-            		{this.state.numbers[9].value}
-            		</div>
-        		</div>
-        		<div className="operations">
-        		{this.renderOptions()}
-            	<div className="operation btn-lg btn btn-danger"  id="disabled" onClick={() => this.setState({result: ''})}>Del</div>
-            	<div className="operation btn-lg btn btn-success" onClick={() => this.getResult()}>Enter</div>
-            	</div>
+            <div className="calculator">
+                <Window value={this.state.result}/>
+                <div className="row">
+                    {this.renderButton()}
+                    <div
+                        className="button btn btn-outline-secondary zero"
+                        onClick={() => this.changeResult(this.state.numbers[9].value)}>
+                        {this.state.numbers[9].value}
+                    </div>
+                </div>
+                <div className="operations">
+                    {this.renderOptions()}
+                    <div className="operation btn-lg btn btn-danger" id="disabled" onClick={() => this.setState({result: ''})}>Del</div>
+                    <div className="operation btn-lg btn btn-success" onClick={() => this.getResult()}>Enter</div>
+                </div>
             </div>
         );
     }
