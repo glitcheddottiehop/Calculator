@@ -57,10 +57,16 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="COLUMN_ORDER" />
+            </State>
           </value>
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Made other buttons useful (changes made in PHPStorm - testing branches)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Made other buttons useful (changes made in PHPStorm - testing branches)" />
   </component>
 </project>
