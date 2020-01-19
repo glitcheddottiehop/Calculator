@@ -37,6 +37,7 @@ class Calculator extends React.Component {
         });
     }
 
+    //Foreach-like
     renderButton() {
         let copied = [...this.state.numbers];
         copied.pop();
@@ -58,7 +59,6 @@ class Calculator extends React.Component {
     }
 
     getResult() {
-        // var operations = {this.state.operations.map(operation => operation.id);
         let result = this.state.result;
         if (result.includes("+")) {
             let index = result.indexOf("+");
