@@ -2,8 +2,9 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 // import PropTypes from 'prop-types';
 import './index.css';
+import Login from '../src/login';
 
-
+//the main component
 class Calculator extends React.Component {
 
     constructor(props) {
@@ -31,17 +32,18 @@ class Calculator extends React.Component {
         };
     }
 
+    //displays value of pressed buttons
     changeResult(id) {
         this.setState({
-            result: this.state.result + id
+            result: this.state.result + `${id}`
         });
     }
 
-    //Foreach-like
     renderButton() {
         let copied = [...this.state.numbers];
         copied.pop();
         return (
+            //Foreach-like thing, because you can't use foreach in a React (also you always have to add a "key")
             <div>
                 {copied.map(number => (<Button onClick={() => this.changeResult(number.id)} key={number.id} values={number.value}/>))}
             </div>
@@ -58,6 +60,7 @@ class Calculator extends React.Component {
         )
     }
 
+    //Can I find a better solution?
     getResult() {
         let result = this.state.result;
         if (result.includes("+")) {
@@ -89,9 +92,9 @@ class Calculator extends React.Component {
                 result: parseInt(firstNumber) * parseInt(secondNumber)
             });
         }
-
     }
 
+    //renders whole calculator
     render() {
         return (
             <div className="calculator">
@@ -116,7 +119,7 @@ class Calculator extends React.Component {
 
 class Window extends React.Component {
     classFunction() {
-        console.log(' Sum changed');
+        console.log('Sum changed');
     }
     render() {
         return (
@@ -141,7 +144,7 @@ class Operations extends React.Component {
     }
 }
 
-ReactDOM.render(
-    <Calculator />,
-    document.getElementById('root')
-);
+// ReactDOM.render(
+//     <Calculator />,
+//     document.getElementById('root2')
+// );

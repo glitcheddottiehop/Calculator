@@ -18,47 +18,30 @@ body {
 
 .window {
     position: relative;
-    /*border-radius: 6%;*/
-    /*box-shadow: inset -5px 5px 15px 5px #888888;*/
-    /*margin-left: 20px;*/
-    /*margin-right: 25px;*/
     height: 50px;
     width: 76%;
     left: 34px;
     text-align: right;
-    /*border: 1px solid black;*/
-     font-family: 'Orbitron', sans-serif;
+    font-family: 'Orbitron', sans-serif;
 }
 
 .row {
-    /*border: 1px solid black;*/
     margin-left: 20px;
     margin-right: 25px;
     border-top: none;
 }
 
 .button {
-    /*position: relative;*/
-    /*border-radius: 5%;*/
-    /*box-shadow: inset -5px 5px 15px 5px #888888;*/
-    /*margin-left: 16px;*/
     margin-top: 15px;
     margin-bottom: 15px;
     margin-left: 16px;
-    /*    margin-right: 0px;*/
     height: 50px;
     width: 70px;
-    /*border: 1px solid black;*/
     display: inline-block;
 }
 
 .button.zero {
     width: 245px;
-}
-
-.wrapper .row {
-    /*border: 1px solid red;*/
-    /*margin: 0 auto;*/
 }
 
 .operations {
@@ -69,9 +52,22 @@ body {
 .operation {
     width: 120px;
     height: 50px;
-    /*border: 1px solid black;*/
-    /*display: inline-block;*/
-    /*border-top: none;*/
     margin: 5px 5px;
     font-size: 18px;
+}
+
+form {
+    background-color: lightblue;
+    width: 50%;
+    margin: 0 auto;
+    margin-top: 15%;
+    padding: 50px;
+}
+
+.form-group {
+    width: 80%;
+}
+
+#submit-button {
+    margin: 0 auto;
 }
