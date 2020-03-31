@@ -8,3 +8,5 @@ class Operations extends React.Component {
         );
     }
 }
+
+export default Operations;
