@@ -1,9 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-// import PropTypes from 'prop-types';
-import './index.css';
-import {BrowserRouter, Route, Switch} from "react-router-dom";
-import Calculator from '../src/index'
+// import {BrowserRouter, Route, Switch} from "react-router-dom";
 
 class Login extends React.Component {
     render() {
@@ -21,20 +18,17 @@ class Login extends React.Component {
                     </div>
                     <button type="submit" className="btn btn-primary" id="submit-button">Submit</button>
                 </form>
-                <div>
-                    <Route exact path="/calc" component={Calculator}/>
-                </div>
             </div>
 
         );
     }
 }
 
-ReactDOM.render(
-    <BrowserRouter><Login /></BrowserRouter>,
-    document.getElementById('root')
-);
+// ReactDOM.render(
+//     <BrowserRouter><Login /></BrowserRouter>,
+//     document.getElementById('root')
+// );
 
-// export default Login;
+export default Login;
 
 

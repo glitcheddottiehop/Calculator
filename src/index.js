@@ -2,14 +2,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import './index.css';
-import Login from '../src/login'
+import Login from './components/login/login'
 import Calculator from './components/calculator/index'
 // import {BrowserRouter, Route, Switch} from "react-router-dom";
 
 
 ReactDOM.render(
-    <Calculator/>,
-    document.getElementById('root2')
+    <Login/>,
+    document.getElementById('root')
 );
-
-export default Calculator;
