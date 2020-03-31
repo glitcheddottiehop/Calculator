@@ -15,22 +15,22 @@ class Calculator extends React.Component {
         this.state = {
             result: '',
             numbers: [
-                {id: 1, value: 1},
-                {id: 2, value: 2},
-                {id: 3, value: 3},
-                {id: 4, value: 4},
-                {id: 5, value: 5},
-                {id: 6, value: 6},
-                {id: 7, value: 7},
-                {id: 8, value: 8},
-                {id: 9, value: 9},
-                {id: 0, value: 0}
+                { id: 1, value: 1 },
+                { id: 2, value: 2 },
+                { id: 3, value: 3 },
+                { id: 4, value: 4 },
+                { id: 5, value: 5 },
+                { id: 6, value: 6 },
+                { id: 7, value: 7 },
+                { id: 8, value: 8 },
+                { id: 9, value: 9 },
+                { id: 0, value: 0 }
             ],
             operations: [
-                {id: 1, operation: '+'},
-                {id: 2, operation: '-'},
-                {id: 3, operation: '/'},
-                {id: 4, operation: '*'}
+                { id: 1, operation: '+' },
+                { id: 2, operation: '-' },
+                { id: 3, operation: '/' },
+                { id: 4, operation: '*' }
             ],
         };
     }
@@ -63,38 +63,30 @@ class Calculator extends React.Component {
         )
     }
 
-    //Can I find a better solution?
+    //big chungus done!
     getResult() {
         let result = this.state.result;
         if (result.includes("+")) {
             let index = result.indexOf("+");
-            let firstNumber = result.slice(0, index);
-            let secondNumber = result.slice(index + 1);
-            this.setState({
-                result: parseInt(firstNumber) + parseInt(secondNumber)
-            });
+            this.calculateResult(index);
         } else if (result.includes("-")) {
             let index = result.indexOf("-");
-            let firstNumber = result.slice(0, index);
-            let secondNumber = result.slice(index + 1);
-            this.setState({
-                result: parseInt(firstNumber) - parseInt(secondNumber)
-            });
+           this.calculateResult(index);
         } else if (result.includes("/")) {
             let index = result.indexOf("/");
-            let firstNumber = result.slice(0, index);
-            let secondNumber = result.slice(index + 1);
-            this.setState({
-                result: parseInt(firstNumber) / parseInt(secondNumber)
-            });
+           this.calculateResult(index);
         } else if (result.includes("*")) {
             let index = result.indexOf("*");
-            let firstNumber = result.slice(0, index);
-            let secondNumber = result.slice(index + 1);
-            this.setState({
-                result: parseInt(firstNumber) * parseInt(secondNumber)
-            });
+            this.calculateResult(index);
         }
+    }
+
+    calculateResult(index) {
+        let firstNumber = this.result.slice(0, index);
+        let secondNumber = this.result.slice(index + 1);
+        this.setState({
+            result: parseInt(firstNumber) + parseInt(secondNumber)
+        });
     }
 
     //renders whole calculator
