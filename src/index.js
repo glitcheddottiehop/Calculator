@@ -2,7 +2,10 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 // import PropTypes from 'prop-types';
 import './index.css';
-import Login from '../src/login';
+import Login from '../src/login'
+// import {BrowserRouter, Route, Switch} from "react-router-dom";
+
+
 
 //the main component
 class Calculator extends React.Component {
@@ -121,6 +124,7 @@ class Window extends React.Component {
     classFunction() {
         console.log('Sum changed');
     }
+
     render() {
         return (
             <input className="window form-control" disabled value={this.props.value} placeholder="0" onChange={this.classFunction()}/>
@@ -145,6 +149,8 @@ class Operations extends React.Component {
 }
 
 // ReactDOM.render(
-//     <Calculator />,
+//     <Calculator/>,
 //     document.getElementById('root2')
 // );
+
+export default Calculator;
