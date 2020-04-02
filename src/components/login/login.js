@@ -1,16 +1,14 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-// import PropTypes from 'prop-types';
-import './index.css';
-import {BrowserRouter, Route, Switch} from "react-router-dom";
-import Calculator from '../src/index'
+
+//REact version
+const REACT_VERSION = React.version;
 
 class Login extends React.Component {
     render() {
         return (
-
             <div>
-                <form>
+                <form onSubmit={this.props.changePath}>
                     <div className="form-group">
                         <label htmlFor="exampleInputEmail1">Login</label>
                         <input type="email" className="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"/>
@@ -21,20 +19,16 @@ class Login extends React.Component {
                     </div>
                     <button type="submit" className="btn btn-primary" id="submit-button">Submit</button>
                 </form>
-                <div>
-                    <Route exact path="/calc" component={Calculator}/>
-                </div>
             </div>
-
         );
     }
 }
 
 ReactDOM.render(
-    <BrowserRouter><Login /></BrowserRouter>,
-    document.getElementById('root')
+   <div>React version: {REACT_VERSION}</div>,
+    document.getElementById('root2')
 );
 
-// export default Login;
+export default Login;
 
 
