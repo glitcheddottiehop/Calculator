@@ -3,7 +3,7 @@ import Button from './button'
 import Operations from './operations'
 import Window from './window'
 
-//the main component
+//The main component
 class Calculator extends React.Component {
 
     constructor(props) {
@@ -31,7 +31,7 @@ class Calculator extends React.Component {
         };
     }
 
-    //displays value of pressed buttons
+    //Displays value of pressed buttons
     changeResult(id) {
         this.setState({
             result: this.state.result + `${id}`
@@ -59,33 +59,38 @@ class Calculator extends React.Component {
         )
     }
 
-    //big chungus done!
+    //Gets operation simbol and it's index
     getResult() {
+        let index;
+        let operation;
         let result = this.state.result;
+
         if (result.includes("+")) {
-            let index = result.indexOf("+");
-            this.calculateResult(index);
+            index = result.indexOf("+");
+            operation = "+";
         } else if (result.includes("-")) {
-            let index = result.indexOf("-");
-           this.calculateResult(index);
+            index = result.indexOf("-");
+            operation = "-";
         } else if (result.includes("/")) {
-            let index = result.indexOf("/");
-           this.calculateResult(index);
+            index = result.indexOf("/");
+            operation = "/";
         } else if (result.includes("*")) {
-            let index = result.indexOf("*");
-            this.calculateResult(index);
+            index = result.indexOf("*");
+            operation = "*";
         }
+
+        this.calculateResult(index, operation, result);
     }
 
-    calculateResult(index) {
-        let firstNumber = this.result.slice(0, index);
-        let secondNumber = this.result.slice(index + 1);
+    calculateResult(index, operation, result) {
+        let firstNumber = result.slice(0, index);
+        let secondNumber = result.slice(index + 1);
         this.setState({
-            result: parseInt(firstNumber) + parseInt(secondNumber)
+            result: eval(parseInt(firstNumber) + operation + parseInt(secondNumber))
         });
     }
 
-    //renders whole calculator
+    //Renders whole calculator
     render() {
         return (
             <div className="calculator">
