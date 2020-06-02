@@ -1,5 +1,5 @@
 body {
-    background-image: url("./React.svg.png");
+    background-image: url("./img/React.svg.png");
     background-size: 150px;
     background-repeat: repeat;
 }
@@ -70,4 +70,26 @@ form {
 
 #submit-button {
     margin: 0 auto;
+}
+
+.calc-button{
+    position: relative;
+    margin: 0 auto;
+    margin-top: 15%;
+    width: 205px;
+    padding-top: 30px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.calc-button img{
+    width: 150px;
+}
+
+.calc-button div{
+  transition: transform .2s; 
+}
+
+.calc-button div:hover {
+  transform: scale(1.5);
 }
