@@ -1,9 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 
-//REact version
-const REACT_VERSION = React.version;
-
 class Login extends React.Component {
     render() {
         return (
@@ -24,11 +21,4 @@ class Login extends React.Component {
     }
 }
 
-ReactDOM.render(
-   <div>React version: {REACT_VERSION}</div>,
-    document.getElementById('root2')
-);
-
 export default Login;
-
-
