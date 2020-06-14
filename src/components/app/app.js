@@ -4,7 +4,7 @@ import Login from '../login/login'
 import Calculator from '../calculator/index'
 import {Route, Switch, useHistory, Redirect, withRouter} from "react-router-dom";
 
-//React version
+//REact version
 const REACT_VERSION = React.version;
 
 class App extends React.Component {
@@ -27,10 +27,5 @@ class App extends React.Component {
         );
     }
 }
-
-ReactDOM.render(
-    <div className="version">React version: {REACT_VERSION}</div>,
-    document.getElementById('root2')
-);
 
 export default withRouter(App);
