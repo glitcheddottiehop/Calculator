@@ -2,38 +2,15 @@ body {
     background-image: url("./React.svg.png");
     background-size: 150px;
     background-repeat: repeat;
-    margin: 0;
-    padding: 0;
 }
 
-/*Login form*/
-table {
-    position: absolute;
-    top: 50%;
-    -ms-transform: translateY(-50%);
-    transform: translateY(-50%);
-}
-
-form {
-    background-color: rgba(173, 216, 230, 0.75);
-    width: 12cm;
-    padding: 50px;
-}
-
-.form-group {
-    text-align: left;
-}
-
-/*Calculator*/
 .calculator {
-    width: 8.5cm;
     position: relative;
     border-radius: 5%;
     box-shadow: 0px 5px 15px 8px #888888;
-
     margin: 0 auto;
     margin-top: 5%;
-
+    width: 25%;
     height: 600px;
     padding-top: 30px;
     background-color: white;
@@ -77,4 +54,20 @@ form {
     height: 50px;
     margin: 5px 5px;
     font-size: 18px;
+}
+
+form {
+    background-color: lightblue;
+    width: 50%;
+    margin: 0 auto;
+    margin-top: 15%;
+    padding: 50px;
+}
+
+.form-group {
+    width: 100%;
+}
+
+#submit-button {
+    margin: 0 auto;
 }
