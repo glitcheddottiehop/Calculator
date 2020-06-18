@@ -42,7 +42,11 @@ class App extends React.Component {
 }
 
 ReactDOM.render(
+<<<<<<< HEAD
   <div>React version: {REACT_VERSION}</div>,
+=======
+    <div className="version">React version: {REACT_VERSION}</div>,
+>>>>>>> fe83069ff9e7ea03fd0eaa4c159514177fe603b5
     document.getElementById('root2')
 );
 
