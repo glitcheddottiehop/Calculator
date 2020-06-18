@@ -1,31 +1,49 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import Login from '../login/login'
+import Menu from '../menu/menu'
 import Calculator from '../calculator/index'
 import {Route, Switch, useHistory, Redirect, withRouter} from "react-router-dom";
 
-//REact version
+//React version
 const REACT_VERSION = React.version;
 
 class App extends React.Component {
-    changePath() {
-        this.props.history.push('/calc')
-    }
+
+    changePath(path) {
+        switch(path) {
+            case 'calc':
+                return this.props.history.push('/calc')
+            case 'menu':
+                return this.props.history.push('/menu')
+            default:
+                 return this.props.history.push('/')
+             }
+         }
 
     render() {
         return (
             <div>
                 <Switch>
+                    <Route path="/menu">
+                        <Menu changePath={() => this.changePath('calc')}/>
+                    </Route>
                     <Route path="/calc">
                         <Calculator />
                     </Route>
                     <Route path="/">
-                        <Login changePath={() =>this.changePath()}/>
+                        <Login changePath={() => this.changePath('menu')}/>
                     </Route>
                 </Switch>
             </div>
+             
         );
     }
 }
+
+ReactDOM.render(
+  <div>React version: {REACT_VERSION}</div>,
+    document.getElementById('root2')
+);
 
 export default withRouter(App);
