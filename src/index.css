@@ -72,7 +72,7 @@ form {
     margin: 0 auto;
 }
 
-.calc-button{
+.calc-button {
     position: relative;
     margin: 0 auto;
     margin-top: 15%;
@@ -82,14 +82,14 @@ form {
     cursor: pointer;
 }
 
-.calc-button img{
+.calc-button .calculator-img {
     width: 150px;
 }
 
-.calc-button div{
+.calc-button {
   transition: transform .2s; 
 }
 
-.calc-button div:hover {
+.calc-button:hover {
   transform: scale(1.5);
 }

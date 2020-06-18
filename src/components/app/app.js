@@ -26,13 +26,13 @@ class App extends React.Component {
             <div>
                 <Switch>
                     <Route path="/menu">
-                        <Menu changePath={() =>this.changePath('calc')}/>
+                        <Menu changePath={() => this.changePath('calc')}/>
                     </Route>
                     <Route path="/calc">
                         <Calculator />
                     </Route>
                     <Route path="/">
-                        <Login changePath={() =>this.changePath('menu')}/>
+                        <Login changePath={() => this.changePath('menu')}/>
                     </Route>
                 </Switch>
             </div>
