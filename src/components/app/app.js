@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom';
 import Login from '../login/login'
 import Menu from '../menu/menu'
 import Calculator from '../calculator/index'
+import Website from '../website/website'
 import {Route, Switch, useHistory, Redirect, withRouter} from "react-router-dom";
 
 //React version
@@ -16,6 +17,8 @@ class App extends React.Component {
                 return this.props.history.push('/calc')
             case 'menu':
                 return this.props.history.push('/menu')
+            case 'website':
+                return this.props.history.push('/website')
             default:
                  return this.props.history.push('/')
              }
@@ -26,10 +29,13 @@ class App extends React.Component {
             <div>
                 <Switch>
                     <Route path="/menu">
-                        <Menu changePath={() => this.changePath('calc')}/>
+                        <Menu changePath={() => this.changePath('calc')} changeToPath={() => this.changePath('website')}/>
                     </Route>
                     <Route path="/calc">
                         <Calculator />
+                    </Route>
+                    <Route path="/website">
+                        <Website />
                     </Route>
                     <Route path="/">
                         <Login changePath={() => this.changePath('menu')}/>
