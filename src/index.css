@@ -88,24 +88,32 @@ form {
     margin: 0 auto;
 }
 
-.calc-button {
-    position: relative;
-    margin: 0 auto;
-    margin-top: 15%;
+.calc-button, .website-button {
     width: 205px;
     padding-top: 30px;
     text-align: center;
     cursor: pointer;
 }
 
-.calc-button .calculator-img {
+.calc-button .calculator-img, .website-button .website-img {
     width: 150px;
 }
 
-.calc-button {
+.calc-button, .website-button {
   transition: transform .2s; 
 }
 
-.calc-button:hover {
+.calc-button:hover, .website-button:hover {
   transform: scale(1.5);
+}
+
+.options div{
+    float: left;
+    position: relative;
+}
+
+.options {
+    margin: 0 auto;
+    margin-top: 15%;
+    width: 500px;
 }
