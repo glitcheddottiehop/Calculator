@@ -117,3 +117,84 @@ form {
     margin-top: 15%;
     width: 500px;
 }
+
+/* Styles for website */
+.title{
+    color: red;
+}
+
+.random-text{
+    color: blue;
+}
+
+#client-data{
+    background-color: darkolivegreen;
+}
+/* Pseudo-classes */
+ol:hover{
+    color: red;
+}
+
+li:first-child{
+    color: darksalmon;
+}
+
+li:nth-child(3){
+    color:darkturquoise;
+}
+
+a:link{
+    color: green;
+}
+a:visited{
+     color: crimson;
+}
+
+/* That follows h1 */
+h1 + h5{
+    color: brown;
+}
+
+/* That follows after .blah, have same parent */
+.blah ~ td{
+ color: aqua;   
+}
+
+/* Every label inside form level down*/ 
+form > label{
+    color: blue;
+}
+
+/* Every single label inside form */
+form label{
+    color: red;
+}
+
+label[class=random-text]{
+    color: coral;
+}
+
+/* ^ - starts with value in "" */
+img[src^="https:"]{
+    border: 5px solid crimson;
+}
+
+/* $ - ends with value in "" */
+label[for$="name"]{
+    font-weight: 900;
+}
+
+/* * - contains value in "" */
+a[href*="google"]{
+    text-transform: uppercase;
+}
+
+/* ~ - class taht have another class too */
+li[class~="random-text"]{
+    font-size: 30px;
+}
+
+/* | - class that has dash following "random-text-..." */
+li[class|="random-text"]{
+    text-decoration: underline;
+}
