@@ -5,7 +5,7 @@ class Login extends React.Component {
     render() {
         return (
           <div>
-            <form className="login" onSubmit={this.props.changePath}>
+            <form className="login-form" onSubmit={this.props.changePath}>
                 <div className="form-group">
                     <label>Login</label>
                     <input type="email" className="form-control" />
