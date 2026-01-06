@@ -24,11 +24,4 @@ class Login extends React.Component {
     }
 }
 
-ReactDOM.render(
-   <div>React version: {REACT_VERSION}</div>,
-    document.getElementById('root2')
-);
-
 export default Login;
-
-
